@@ -1,0 +1,123 @@
+# Список мутантів L11 (крок 2 лабораторної).
+#
+# 1. Скопіюйте цей файл у mutants.toml.
+# 2. Впишіть 12 мутантів, по три на кожен клас:
+#      значення тіру · межа EUR 1 000 · арифметика · форма результату
+#    Поле class пишіть саме так, дослівно: "значення тіру", "межа EUR 1 000",
+#    "арифметика", "форма результату" — скрипт групує мутантів за цим рядком.
+# 3. Закомітьте mutants.toml ДО першого прогону:
+#      git add mutants.toml && git commit -m "L11: список мутантів"
+#    (Windows PowerShell: git add mutants.toml; git commit -m "L11: список мутантів")
+#    Після цього список не змінюється.
+#
+# Кожен мутант — одна маленька зміна в коді:
+#   id       — A-01…A-03, B-01…B-03, C-01…C-03, D-01…D-03
+#   class    — назва класу
+#   file     — файл, у якому міняємо (app/engines/fx.py або app/engines/policy.py)
+#   find     — рядок коду дослівно, як у файлі (з пробілами); має зустрічатися рівно 1 раз
+#   replace  — на що міняємо
+#   description — що зламано, людською мовою
+#
+# Якщо в рядку є лапки, беріть інші лапки навколо: find = '"tier2": 0.9'
+# Перевірка, що список застосовується: python tools/run_mutants.py --check
+
+[[mutant]]
+id = "A-01"
+class = "значення тіру"
+file = "app/engines/policy.py"
+find = '"tier2": 0.9'
+replace = '"tier2": 1.5'
+description = "клієнт tier2 платить 1.5 % замість 0.9 % (наслідок як у дефекту D20)"
+
+[[mutant]]
+id = "A-02"
+class = "значення тіру"
+file = "app/engines/policy.py"
+find = '"tier1": 1.5'
+replace = '"tier1": 0.9'
+description = "tier1 платить 0.9 % замість 1.5 %"
+
+[[mutant]]
+id = "A-03"
+class = "значення тіру"
+file = "app/engines/policy.py"
+find = '"tier3": 0.5'
+replace = '"tier3": 0.9'
+description = "tier3 платить 0.9 % замість 0.5 %"
+
+[[mutant]]
+id = "B-01"
+class = "межа EUR 1 000"
+file = "app/engines/fx.py"
+find = '<= allowance_total'
+replace = '< allowance_total'
+description = "сума точно на межі ліміту помилково не вважається безкоштовною"
+
+[[mutant]]
+id = "B-02"
+class = "межа EUR 1 000"
+file = "app/engines/fx.py"
+find = 'allowance_used_eur + amount_eur <='
+replace = 'allowance_used_eur + amount_eur >='
+description = "умова застосування безкоштовного ліміту перевернута"
+
+[[mutant]]
+id = "B-03"
+class = "межа EUR 1 000"
+file = "app/engines/fx.py"
+find = 'allowance_used_eur + amount_eur'
+replace = 'allowance_used_eur + amount_eur + 1'
+description = "до використаного ліміту додається зайве 1 EUR"
+
+[[mutant]]
+id = "C-01"
+class = "арифметика"
+file = "app/engines/fx.py"
+find = 'rate = mid_rate(from_currency, to_currency)'
+replace = 'rate = mid_rate(to_currency, from_currency)'
+description = "курс конвертації обчислюється у зворотному напрямку"
+
+[[mutant]]
+id = "C-02"
+class = "арифметика"
+file = "app/engines/fx.py"
+find = 'gross = amount * rate'
+replace = 'gross = amount / rate'
+description = "замість множення на курс виконується ділення"
+
+[[mutant]]
+id = "C-03"
+class = "арифметика"
+file = "app/engines/fx.py"
+find = 'spread_amount = gross * charged_share * spread_pct / 100.0'
+replace = 'spread_amount = gross * spread_pct / 100.0'
+description = "частковий спред помилково нараховується на всю суму"
+
+[[mutant]]
+id = "D-01"
+class = "форма результату"
+file = "app/engines/fx.py"
+find = 'round(v, 6)'
+replace = 'str(round(v, 6))'
+description = "числові значення у словнику результату повертаються рядками"
+
+[[mutant]]
+id = "D-02"
+class = "форма результату"
+file = "app/engines/fx.py"
+find = 'final_amount=gross - spread_amount'
+replace = 'final_amount=spread_amount'
+description = "final_amount містить лише суму спреду замість фінальної суми"
+
+[[mutant]]
+id = "D-03"
+class = "форма результату"
+file = "app/engines/fx.py"
+find = 'spread_amount=spread_amount,'
+replace = 'spread_amount=gross,'
+description = "spread_amount містить валову суму замість суми спреду"
+
+
+# B-01…B-03 · class = "межа EUR 1 000"
+# C-01…C-03 · class = "арифметика"
+# D-01…D-03 · class = "форма результату"
