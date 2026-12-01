@@ -1,0 +1,116 @@
+{
+  "set": "manual",
+  "paths": [
+    "tests/manual"
+  ],
+  "started_at": "2026-12-01T21:51:32.443382+01:00",
+  "mutants_file": "mutants.toml",
+  "mutants_git": {
+    "committed_at": "2026-12-01T00:06:48+01:00",
+    "commit": "9cd5f9a",
+    "uncommitted": false,
+    "head": "bfced54"
+  },
+  "killed": 7,
+  "total": 12,
+  "mutation_score": 0.5833,
+  "by_class": {
+    "значення тіру": {
+      "total": 3,
+      "killed": 3
+    },
+    "межа EUR 1 000": {
+      "total": 3,
+      "killed": 1
+    },
+    "арифметика": {
+      "total": 3,
+      "killed": 2
+    },
+    "форма результату": {
+      "total": 3,
+      "killed": 1
+    }
+  },
+  "survived": [
+    "B-01",
+    "B-03",
+    "C-03",
+    "D-01",
+    "D-03"
+  ],
+  "rows": [
+    {
+      "id": "A-01",
+      "class": "значення тіру",
+      "description": "клієнт tier2 платить 1.5 % замість 0.9 % (наслідок як у дефекту D20)",
+      "killed": true
+    },
+    {
+      "id": "A-02",
+      "class": "значення тіру",
+      "description": "tier1 платить 0.9 % замість 1.5 %",
+      "killed": true
+    },
+    {
+      "id": "A-03",
+      "class": "значення тіру",
+      "description": "tier3 платить 0.9 % замість 0.5 %",
+      "killed": true
+    },
+    {
+      "id": "B-01",
+      "class": "межа EUR 1 000",
+      "description": "сума точно на межі ліміту помилково не вважається безкоштовною",
+      "killed": false
+    },
+    {
+      "id": "B-02",
+      "class": "межа EUR 1 000",
+      "description": "умова застосування безкоштовного ліміту перевернута",
+      "killed": true
+    },
+    {
+      "id": "B-03",
+      "class": "межа EUR 1 000",
+      "description": "до використаного ліміту додається зайве 1 EUR",
+      "killed": false
+    },
+    {
+      "id": "C-01",
+      "class": "арифметика",
+      "description": "курс конвертації обчислюється у зворотному напрямку",
+      "killed": true
+    },
+    {
+      "id": "C-02",
+      "class": "арифметика",
+      "description": "замість множення на курс виконується ділення",
+      "killed": true
+    },
+    {
+      "id": "C-03",
+      "class": "арифметика",
+      "description": "частковий спред помилково нараховується на всю суму",
+      "killed": false
+    },
+    {
+      "id": "D-01",
+      "class": "форма результату",
+      "description": "числові значення у словнику результату повертаються рядками",
+      "killed": false
+    },
+    {
+      "id": "D-02",
+      "class": "форма результату",
+      "description": "final_amount містить лише суму спреду замість фінальної суми",
+      "killed": true
+    },
+    {
+      "id": "D-03",
+      "class": "форма результату",
+      "description": "spread_amount містить валову суму замість суми спреду",
+      "killed": false
+    }
+  ]
+}
